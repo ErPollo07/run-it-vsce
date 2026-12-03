@@ -1,5 +1,6 @@
 
-
+# Exclude node folders
 node_modules/
-out/
 
+# Exclude the build folder
+out/
