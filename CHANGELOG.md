@@ -7,4 +7,16 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 ## v0.0.1
 
 To start the extension have to implement a simple panel in the `Activity bar`.
-The icon have to be a shell and in the body has to have a simple "Hello World!" message.
+The icon have to be a shell and in the body has to have a simple "Hello World!" messa`ge.
+
+## v0.0.2
+
+Add a card with the elements. The elements are neither function nor styled.
+
+## v0.0.3
+
+Make the elements functional. If possible put the html and js in separate files.
+
+## v0.0.4
+
+Save the path or commands in a file json in .vscode/ folder.g
