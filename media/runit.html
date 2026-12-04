@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; style-src {{cspSource}}; img-src {{cspSource}}; script-src 'nonce-{{nonce}}';">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{{styleUri}}">
+  <title>Run It</title>
+</head>
+<body>
+  <h1>Run It</h1>
+  <button id="ping">Ping</button>
+
+  <div class="card">
+    <input type="text" id="name" />
+    <div>
+      <select id="choice">
+        <option value="opzione1">Opzione 1</option>
+        <option value="opzione2">Opzione 2</option>
+        <option value="opzione3">Opzione 3</option>
+      </select>
+      <input type="text" />
+      <button id="run">Run</button>
+      <button class="handle">Handle</button>
+    </div>
+  </div>
+  <button>Add new card</button>
+  <script type="module" nonce="{{nonce}}" src="{{scriptUri}}"></script>
+</body>
+</html>

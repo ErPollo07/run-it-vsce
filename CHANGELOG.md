@@ -12,10 +12,11 @@ The icon have to be a shell and in the body has to have a simple "Hello World!" 
 ## v0.0.2
 
 Add a card with the elements. The elements are neither function nor styled.
+If possible put the html and js code in separate files (not it runit_view.ts file).
 
 ## v0.0.3
 
-Make the elements functional. If possible put the html and js in separate files.
+Make the elements functional.
 
 ## v0.0.4
 

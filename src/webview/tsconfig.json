@@ -1,0 +1,13 @@
+{
+  // Codice che gira DENTRO la webview (browser): serve la lib DOM, non Node
+  "compilerOptions": {
+    "module": "ES2022",
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM"],
+    "types": [],
+    "rootDir": ".",
+    "outDir": "../../out/webview",
+    "sourceMap": true,
+    "strict": true
+  }
+}
