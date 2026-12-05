@@ -7,3 +7,7 @@ out/
 
 # TypeScript build info
 *.tsbuildinfo
+
+# A folder to put the things to ignore
+ignore/*
+!ignore/.gitkeep
