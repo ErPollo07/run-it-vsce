@@ -3,7 +3,7 @@ import * as fs from "fs";
 
 export class RunItWebview implements vscode.WebviewViewProvider {
   public static readonly viewType = "runit.mainView";
-
+  
   private _view?: vscode.WebviewView;
 
   constructor(private readonly _extensionUri: vscode.Uri) {}

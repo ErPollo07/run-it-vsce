@@ -17,7 +17,7 @@
         {
           "id": "run-it-container",
           "title": "Run It",
-          "icon": "$(terminal)"
+          "icon": "$(terminal-cmd)"
         }
       ]
     },
@@ -27,7 +27,7 @@
           "id": "runit.mainView",
           "type": "webview",
           "name": "Commands",
-          "icon": "$(terminal)"
+          "icon": "$(terminal-cmd)"
         }
       ]
     },

@@ -1,11 +1,10 @@
 import * as vscode from 'vscode';
 import { RunItWebview } from './runit_view';
-import Entry from './models/entry';
-
+import { reloadEntries } from './entry_store';
 
 export function activate(context: vscode.ExtensionContext) {
-	const disposable = vscode.commands.registerCommand('runit.ping', () => {
-		vscode.window.showInformationMessage('Pong');
+  const disposable = vscode.commands.registerCommand('runit.ping', () => {
+    vscode.window.showInformationMessage('Pong');
 	});
 
 	context.subscriptions.push(disposable);
@@ -16,7 +15,7 @@ export function activate(context: vscode.ExtensionContext) {
       vscode.window.showInformationMessage('Confirm: da implementare');
     }),
     vscode.commands.registerCommand('runit.refresh', () => {
-      vscode.window.showInformationMessage('Refresh: da implementare');
+      reloadEntries();
     })
   );
 
@@ -29,30 +28,8 @@ export function activate(context: vscode.ExtensionContext) {
     )
   );
 
-  var entryList: Entry[] = readCommandsFromFile();
+  reloadEntries();
 }
 
-
-/**
- * Read the commands saved in .vscode/runitcommands.json and return a list of Entry.
- * The json file is structured like this:
- * ```json
- * {
- *   [
- *     {
- *       "name": "<name>",
- *       "type": "<Path|Command>",
- *       "content": "<content>"
- *     },
- *     ...
- *   ]
- * }
- * ```
- *
- * @returns a list of Entry.
- */
-function readCommandsFromFile(): Entry[] {
-  return [];
-}
 
 export function deactivate() {}

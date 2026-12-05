@@ -1,0 +1,66 @@
+import * as vscode from 'vscode';
+import Entry from './models/entry';
+
+// State of the module: only one copy exists, shared with anyone who import this file
+let entries: Entry[] = [];
+
+const changeEmitter = new vscode.EventEmitter<readonly Entry[]>();
+
+/** Fire every time the commands list change */
+export const onDidChangeEntries = changeEmitter.event;
+
+/* Return the list of commands */
+export function getEntries(): readonly Entry[] {
+  return entries;
+}
+
+/** Overwrite the list and worn who listen onDidChangeEntries. */
+export function setEntries(newEntries: Entry[]) {
+  entries = newEntries;
+  changeEmitter.fire(entries);
+}
+
+/** Reload commands from .vscode/settings.json. */
+export function reloadEntries() {
+  setEntries(readCommandsFromFile());
+}
+
+/** Save the list in .vscode/settings.json. */
+export function saveEntries() {
+  writeCommandsToFile(entries);
+}
+
+/**
+ * Read the commands saved in .vscode/settings.json and return a list of Entry.
+ * The json file is structured like this:
+ * ```json
+ * {
+ *   ...
+ *   "runit": {
+ *    "commands": [
+ *       {
+ *         "name": "<name>",
+ *         "type": "<Path|Command>",
+ *         "content": "<content>"
+ *       },
+ *       ...
+ *     ]
+ *   },
+ *   ...
+ * }
+ * ```
+*
+* @returns a list of Entry.
+*/
+function readCommandsFromFile(): Entry[] {
+  return [];
+}
+
+/**
+ * Save the entries passed as parameter in the file `.vscode/settings.json`.
+*
+* @param entries list of commands to save
+*/
+function writeCommandsToFile(entries: Entry[]) {
+
+}
