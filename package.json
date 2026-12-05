@@ -16,8 +16,8 @@
       "activitybar": [
         {
           "id": "run-it-container",
-          "title": "RUN IT",
-          "icon": "assets/run-it-container-icon.svg"
+          "title": "Run It",
+          "icon": "$(terminal)"
         }
       ]
     },
@@ -26,17 +26,37 @@
         {
           "id": "runit.mainView",
           "type": "webview",
-          "name": "Run It",
-          "icon": "assets/run-it-container-icon.svg"
+          "name": "Commands",
+          "icon": "$(terminal)"
         }
       ]
     },
     "commands": [
       {
-        "command": "runit.ping",
-        "title": "Ping"
+        "command": "runit.confirm",
+        "title": "Confirm",
+        "icon": "$(check)"
+      },
+      {
+        "command": "runit.refresh",
+        "title": "Refresh",
+        "icon": "$(refresh)"
       }
-    ]
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "runit.confirm",
+          "when": "view == runit.mainView",
+          "group": "navigation@1"
+        },
+        {
+          "command": "runit.refresh",
+          "when": "view == runit.mainView",
+          "group": "navigation@2"
+        }
+      ]
+    }
   },
   "scripts": {
     "vscode:prepublish": "npm run compile",

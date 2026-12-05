@@ -16,8 +16,8 @@ If possible put the html and js code in separate files (not it runit_view.ts fil
 
 ## v0.0.3
 
-Make the elements functional.
+Make the elements functional. For now save the path in memory that will be destroyed on exit.
 
 ## v0.0.4
 
-Save the path or commands in a file json in .vscode/ folder.g
+Save the path or commands in a file json in .vscode/ folder.
