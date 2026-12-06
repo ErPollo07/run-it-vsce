@@ -1,9 +1,10 @@
 import * as vscode from "vscode";
 import * as fs from "fs";
+import { getEntries, onDidChangeEntries } from "./entry_store";
 
 export class RunItWebview implements vscode.WebviewViewProvider {
   public static readonly viewType = "runit.mainView";
-  
+
   private _view?: vscode.WebviewView;
 
   constructor(private readonly _extensionUri: vscode.Uri) {}
@@ -27,9 +28,24 @@ export class RunItWebview implements vscode.WebviewViewProvider {
     // Set the HTML content
     webviewView.webview.html = this._getHtmlForWebview(webviewView.webview);
 
+    // When the list changes, send it to the webview.
+    // The listener is removed when the view is closed, otherwise it would pile up.
+    const changeListener = onDidChangeEntries((entryList) => {
+      webviewView.webview.postMessage({ type: "entries", list: entryList });
+    });
+    webviewView.onDidDispose(() => changeListener.dispose());
+
     // Handle messages from the webview
     webviewView.webview.onDidReceiveMessage((message) => {
-      vscode.window.showInformationMessage(message.text);
+      switch (message.type) {
+        case "ready":
+          // The webview script is loaded and listening: now the first list can be sent
+          webviewView.webview.postMessage({ type: "entries", list: getEntries() });
+          break;
+        case "info":
+          vscode.window.showInformationMessage(message.text);
+          break;
+      }
     });
   }
 

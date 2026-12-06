@@ -33,6 +33,11 @@
     },
     "commands": [
       {
+        "command": "runit.add",
+        "title": "Add",
+        "icon": "$(add)"
+      },
+      {
         "command": "runit.confirm",
         "title": "Confirm",
         "icon": "$(check)"
@@ -45,6 +50,11 @@
     ],
     "menus": {
       "view/title": [
+        {
+          "command": "runit.add",
+          "when": "view == runit.mainView",
+          "group": "navigation@0"
+        },
         {
           "command": "runit.confirm",
           "when": "view == runit.mainView",

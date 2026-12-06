@@ -16,7 +16,10 @@ export function activate(context: vscode.ExtensionContext) {
     }),
     vscode.commands.registerCommand('runit.refresh', () => {
       reloadEntries();
-    })
+    }),
+    vscode.commands.registerCommand('runit.add', () => {
+      vscode.window.showInformationMessage('Confirm: da implementare');
+    }),
   );
 
   const provider = new RunItWebview(context.extensionUri);

@@ -1,8 +1,8 @@
 import * as vscode from 'vscode';
-import Entry from './models/entry';
+import Entry, { EntryType } from './models/entry';
 
 // State of the module: only one copy exists, shared with anyone who import this file
-let entries: Entry[] = [];
+export let entries: Entry[] = [];
 
 const changeEmitter = new vscode.EventEmitter<readonly Entry[]>();
 
@@ -53,7 +53,12 @@ export function saveEntries() {
 * @returns a list of Entry.
 */
 function readCommandsFromFile(): Entry[] {
-  return [];
+  // TODO: read from .vscode/settings.json. Test data for now:
+  return [
+    new Entry("comando 1", EntryType.Path, "test.sh"),
+    new Entry("comando 2", EntryType.Path, "folder/test.sh"),
+    new Entry("comando 1", EntryType.Command, "echo 'Hello World!' > file.txt")
+  ];
 }
 
 /**

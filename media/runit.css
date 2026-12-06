@@ -1,0 +1,11 @@
+
+.card {
+  display: flex;
+  flex-direction: column;
+}
+
+.subcard {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+}
