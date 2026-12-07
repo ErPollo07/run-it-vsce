@@ -18,8 +18,13 @@ const EntryType = {
   Command: "Command"
 };
 
-document.getElementById('run-btn')?.addEventListener('click', (btn) => {
-  const mess = "Pressed button: " + document.getElementById('run-btn')?.ariaLabel;
+// One listener on the container (event delegation): it also works for the cards
+// created later with innerHTML, which would not have their own listeners
+document.getElementById('entry-list')?.addEventListener('click', (event) => {
+  const button = (event.target as HTMLElement).closest<HTMLButtonElement>('.run-btn');
+  if (!button) { return; }
+
+  const mess = "Pressed button: " + button.dataset.name;
   vscode.postMessage({ type: 'info', text: mess });
 });
 
@@ -44,16 +49,21 @@ window.addEventListener('message', (event) => {
  */
 function generateList(entryList: Entry[]) {
   const html = entryList.map((entry) => {
+    const name = escapeHtml(entry._name);
+    const content = escapeHtml(entry._content);
+    const selected = (type: string) => (entry._type === type ? 'selected' : '');
+
+    // No id inside the cards: ids must be unique in the page, so classes are used
     return `
-      <div key="${entry._name}" class="card">
-        <input type="text" id="name" value="negro" />
+      <div class="card" data-name="${name}">
+        <input type="text" class="name" value="${name}" />
         <div class="subcard">
-          <select id="choice">
-            <option value="${EntryType.Path}">${EntryType.Path}</option>
-            <option value="${EntryType.Path}">${EntryType.Path}</option>
+          <select class="choice">
+            <option value="${EntryType.Path}" ${selected(EntryType.Path)}>${EntryType.Path}</option>
+            <option value="${EntryType.Command}" ${selected(EntryType.Command)}>${EntryType.Command}</option>
           </select>
-          <input type="text" />
-          <button id="run-btn" aria-label="entry._name">Run</button>
+          <input type="text" class="content" value="${content}" />
+          <button class="run-btn" data-name="${name}">Run</button>
           <button class="handle">Handle</button>
         </div>
       </div>
@@ -61,6 +71,16 @@ function generateList(entryList: Entry[]) {
   });
 
   document.getElementById("entry-list")!.innerHTML = html.join("");
+}
+
+/** Escape the characters that have a meaning in HTML (e.g. a " in a name would close the value attribute) */
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
 

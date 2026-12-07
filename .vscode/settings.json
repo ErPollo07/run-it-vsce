@@ -10,6 +10,7 @@
 	"js/ts.tsc.autoDetect": "off",
 	"cSpell.words": [
 		"runit",
-		"runitcommands"
+		"runitcommands",
+		"subcard"
 	]
 }
