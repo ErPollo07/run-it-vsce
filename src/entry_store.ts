@@ -14,6 +14,11 @@ export function getEntries(): readonly Entry[] {
   return entries;
 }
 
+export function getSingle(name: string): Entry | undefined {
+  const e = entries.find(entry => entry.name === name);
+  return e?.clone();
+}
+
 /** Overwrite the list and worn who listen onDidChangeEntries. */
 export function setEntries(newEntries: Entry[]) {
   entries = newEntries;

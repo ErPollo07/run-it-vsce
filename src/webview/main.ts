@@ -24,8 +24,8 @@ document.getElementById('entry-list')?.addEventListener('click', (event) => {
   const button = (event.target as HTMLElement).closest<HTMLButtonElement>('.run-btn');
   if (!button) { return; }
 
-  const mess = "Pressed button: " + button.dataset.name;
-  vscode.postMessage({ type: 'info', text: mess });
+  const commandName = button.dataset.name;
+  vscode.postMessage({ type: 'run', text: commandName});
 });
 
 // Messaggi inviati dall'estensione con webview.postMessage(...)

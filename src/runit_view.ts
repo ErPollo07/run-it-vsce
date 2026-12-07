@@ -1,6 +1,6 @@
 import * as vscode from "vscode";
 import * as fs from "fs";
-import { getEntries, onDidChangeEntries } from "./entry_store";
+import { getEntries, getSingle, onDidChangeEntries } from "./entry_store";
 
 export class RunItWebview implements vscode.WebviewViewProvider {
   public static readonly viewType = "runit.mainView";
@@ -42,6 +42,13 @@ export class RunItWebview implements vscode.WebviewViewProvider {
           // The webview script is loaded and listening: now the first list can be sent
           webviewView.webview.postMessage({ type: "entries", list: getEntries() });
           break;
+        case "run": {
+          const entryName = message.text;
+          if (entryName === undefined) { break; }
+
+          vscode.commands.executeCommand('runit.run', entryName);
+          break;
+        }
         case "info":
           vscode.window.showInformationMessage(message.text);
           break;
