@@ -1,6 +1,7 @@
 import * as vscode from 'vscode';
 import { RunItWebview } from './runit_view';
-import { reloadEntries } from './entry_store';
+import { entries, getEntries, reloadEntries, setEntries } from './entry_store';
+import Entry, { EntryType } from './models/entry';
 
 export function activate(context: vscode.ExtensionContext) {
   const disposable = vscode.commands.registerCommand('runit.ping', () => {
@@ -17,8 +18,43 @@ export function activate(context: vscode.ExtensionContext) {
     vscode.commands.registerCommand('runit.refresh', () => {
       reloadEntries();
     }),
-    vscode.commands.registerCommand('runit.add', () => {
-      vscode.window.showInformationMessage('Confirm: da implementare');
+    vscode.commands.registerCommand('runit.add', async () => {
+      const vname = (v: string) => {
+        v = v.trim();
+        if (v === null || v === "") { return 'The name is mandatory'; }
+
+        if (getEntries().some(entry => entry.name === v)) {
+          return 'The name is already taken';
+        }
+
+        return null;
+      };
+
+      // Get the name
+      const name = await vscode.window.showInputBox({
+        title: 'New command (1/3)',
+        prompt: 'Command name',
+        validateInput: (v) => vname(v),
+      });
+      if (name === undefined) { return; } // Esc
+
+      // Get
+      const type = await vscode.window.showQuickPick(
+        [
+          { label: 'Path', description: 'Path to a script (.sh, .ps1)', value: EntryType.Path },
+          { label: 'Command', description: 'Terminal command', value: EntryType.Command },
+        ],
+        { title: 'New Command (2/3)', placeHolder: 'Chose the type' },
+      );
+      if (!type) { return; }
+
+      const content = await vscode.window.showInputBox({
+        title: 'New Command (3/3)',
+        prompt: type.value === EntryType.Path ? 'Path of the script' : 'Command to execute',
+      });
+      if (content === undefined) { return; }
+
+      setEntries([...getEntries(), new Entry(name, type.value, content)]);
     }),
   );
 

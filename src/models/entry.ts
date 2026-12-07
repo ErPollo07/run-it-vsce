@@ -37,6 +37,10 @@ class Entry {
   get content() {
     return this._content;
   }
+
+  equals(other: Entry): boolean {
+    return this.name === other.name;
+  }
 }
 
 
