@@ -69,7 +69,6 @@ function generateList(entryList: Entry[]) {
     const content = escapeHtml(entry._content);
     const selected = (type: string) => (entry._type === type ? 'selected' : '');
 
-    // TODO Substitute the input filed for the name with a label and add a modify icon next to it
     return `
       <div class="card" data-name="${name}">
         <button class="handle" title="Drag" aria-label="Drag"><span class="codicon codicon-gripper"></span></button>

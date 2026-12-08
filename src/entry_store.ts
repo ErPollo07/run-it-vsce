@@ -30,6 +30,12 @@ export function reloadEntries() {
   setEntries(readCommandsFromFile());
 }
 
+export function removeEntry(name: string) {
+  const e = getEntries();
+  const filtered = e.filter((e) => e.name !== name);
+  setEntries(filtered);
+}
+
 /** Save the list in .vscode/settings.json. */
 export function saveEntries() {
   writeCommandsToFile(entries);

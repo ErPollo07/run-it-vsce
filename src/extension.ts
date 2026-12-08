@@ -1,8 +1,7 @@
 import * as vscode from 'vscode';
 import { RunItWebview } from './runit_view';
-import { entries, getEntries, reloadEntries, setEntries } from './entry_store';
+import { getEntries, reloadEntries, removeEntry, setEntries } from './entry_store';
 import Entry, { EntryType } from './models/entry';
-import { cpSync } from 'fs';
 
 export function activate(context: vscode.ExtensionContext) {
   const disposable = vscode.commands.registerCommand('runit.ping', () => {
@@ -61,7 +60,9 @@ export function activate(context: vscode.ExtensionContext) {
       vscode.window.showErrorMessage(`Run: not implemented yet. Entry name ${entryName}`);
     }),
     vscode.commands.registerCommand('runit.delete', async (entryName: string) => {
-      vscode.window.showErrorMessage(`Delete: not implemented yet. EntryName: ${entryName}`);
+      removeEntry(entryName);
+
+      vscode.window.showErrorMessage(`RunIt Delete: Entry ${entryName} sussecfully deleted.`);
     }),
     vscode.commands.registerCommand('runit.edit', async (entryName: string) => {
       vscode.window.showErrorMessage(`Edit: not implemented yet. EntryName: ${entryName}`);
