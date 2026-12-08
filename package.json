@@ -34,17 +34,17 @@
     "commands": [
       {
         "command": "runit.add",
-        "title": "Add",
+        "title": "RunIt: Add",
         "icon": "$(add)"
       },
       {
-        "command": "runit.confirm",
-        "title": "Confirm",
-        "icon": "$(check)"
+        "command": "runit.save",
+        "title": "RunIt: Save",
+        "icon": "$(save)"
       },
       {
         "command": "runit.refresh",
-        "title": "Refresh",
+        "title": "RunIt: Refresh",
         "icon": "$(refresh)"
       }
     ],
@@ -56,7 +56,7 @@
           "group": "navigation@0"
         },
         {
-          "command": "runit.confirm",
+          "command": "runit.save",
           "when": "view == runit.mainView",
           "group": "navigation@1"
         },

@@ -53,7 +53,8 @@ function generateList(entryList: Entry[]) {
     const content = escapeHtml(entry._content);
     const selected = (type: string) => (entry._type === type ? 'selected' : '');
 
-    // No id inside the cards: ids must be unique in the page, so classes are used
+    // TODO Substitute the input filed for the name with a label with a modify icon next to it
+    // TODO Add the codicon to the buttons and get rid of the writing
     return `
       <div class="card" data-name="${name}">
         <input type="text" class="name" value="${name}" />
