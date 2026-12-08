@@ -12,9 +12,6 @@ export function activate(context: vscode.ExtensionContext) {
 
   // Azioni nell'intestazione della view (vedi "menus" > "view/title" nel package.json)
   context.subscriptions.push(
-    vscode.commands.registerCommand('runit.save', () => {
-      vscode.window.showInformationMessage('Saved the current commands to file successfully');
-    }),
     vscode.commands.registerCommand('runit.refresh', () => {
       reloadEntries();
     }),

@@ -38,11 +38,6 @@
         "icon": "$(add)"
       },
       {
-        "command": "runit.save",
-        "title": "RunIt: Save",
-        "icon": "$(save)"
-      },
-      {
         "command": "runit.refresh",
         "title": "RunIt: Refresh",
         "icon": "$(refresh)"
