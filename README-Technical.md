@@ -25,13 +25,13 @@ The webview has three view buttons:
 - save: Save the current commands to a workspace file
 - refresh: Read the commands from the workspace file. Useful if a commands doesn't refresh automatically.
 
-The webview displays the commands created by the user.
+The webview displays the entries created by the user.
 
-### How a command is display
+### How an entry is display
 
-Every commands is displayed like this:
+Every entry is displayed like this:
 
-![command mockup](/mock/command_card.excalidraw.svg)
+![command mockup](/mock/entry_card.excalidraw.svg)
 
 ## Backend description
 
