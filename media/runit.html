@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="Content-Security-Policy"
-        content="default-src 'none'; style-src {{cspSource}}; font-src {{cspSource}}; img-src {{cspSource}}; script-src 'nonce-{{nonce}}';">
+        content="default-src 'none'; style-src {{cspSource}}; font-src {{cspSource}}; img-src {{cspSource}}; script-src 'nonce-{{nonce}}' {{cspSource}};">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="{{codiconsUri}}">
   <link rel="stylesheet" href="{{styleUri}}">
@@ -12,6 +12,14 @@
 <body>
   <div class="commands-list" id="entry-list">
   </div>
+  <!-- Tells the browser where to find the npm packages imported in main.ts (e.g. import ... from 'sortablejs') -->
+  <script type="importmap" nonce="{{nonce}}">
+    {
+      "imports": {
+        "sortablejs": "{{sortableUri}}"
+      }
+    }
+  </script>
   <script type="module" nonce="{{nonce}}" src="{{scriptUri}}"></script>
 </body>
 </html>

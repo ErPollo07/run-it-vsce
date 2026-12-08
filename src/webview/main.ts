@@ -1,3 +1,5 @@
+import Sortable from 'sortablejs';
+
 // Fornita da VS Code dentro la webview; si può chiamare una sola volta
 declare function acquireVsCodeApi(): {
   postMessage(message: unknown): void;
@@ -17,6 +19,14 @@ const EntryType = {
   Path: "Path",
   Command: "Command"
 };
+
+var sortable_entry_list = document.getElementById("entry-list")!;
+var sortable = Sortable.create(sortable_entry_list, {
+  handle: ".handle",
+  onEnd: (evt) => {
+    vscode.postMessage({ type: 'move', oldIndex: evt.oldIndex, newIndex: evt.newIndex });
+  }
+});
 
 // One listener on the container (event delegation): it also works for the cards
 // created later with innerHTML, which would not have their own listeners

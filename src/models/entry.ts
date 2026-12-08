@@ -55,6 +55,10 @@ class Entry {
   hash() {
     // TODO Not implemented
   }
+
+  toString(): string {
+    return `{ name: ${this.name}, type: ${this.type}, content: ${this.content}}`;
+  }
 }
 
 

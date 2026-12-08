@@ -1,8 +1,7 @@
 import * as vscode from 'vscode';
 import { RunItWebview } from './runit_view';
-import { entries, getEntries, getIndex, getSingle, overwriteEntry, reloadEntries, removeEntry, setEntries } from './entry_store';
+import { entries, getEntries, getFromIndex, getIndex, getSingle, move, overwriteEntry, reloadEntries, removeEntry, setEntries } from './entry_store';
 import Entry, { EntryType } from './models/entry';
-import { title } from 'process';
 
 export function activate(context: vscode.ExtensionContext) {
   const disposable = vscode.commands.registerCommand('runit.ping', () => {
@@ -11,7 +10,6 @@ export function activate(context: vscode.ExtensionContext) {
 
 	context.subscriptions.push(disposable);
 
-  // Azioni nell'intestazione della view (vedi "menus" > "view/title" nel package.json)
   context.subscriptions.push(
     vscode.commands.registerCommand('runit.refresh', () => {
       reloadEntries();
@@ -90,6 +88,9 @@ export function activate(context: vscode.ExtensionContext) {
 
       vscode.window.showErrorMessage(`Edit`);
     }),
+    vscode.commands.registerCommand('runit.move', (oldIndex: number, newIndex: number) => {
+      move(oldIndex, newIndex);
+    })
   );
 
   const provider = new RunItWebview(context.extensionUri);

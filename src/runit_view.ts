@@ -23,6 +23,7 @@ export class RunItWebview implements vscode.WebviewViewProvider {
       vscode.Uri.joinPath(this._extensionUri, "media"),
         vscode.Uri.joinPath(this._extensionUri, "out", "webview"),
         vscode.Uri.joinPath(this._extensionUri, "node_modules", "@vscode", "codicons", "dist"),
+        vscode.Uri.joinPath(this._extensionUri, "node_modules", "sortablejs", "modular"),
       ],
     };
 
@@ -61,6 +62,12 @@ export class RunItWebview implements vscode.WebviewViewProvider {
 
           vscode.commands.executeCommand('runit.edit', entryNamee);
           break;
+        case "move":
+          const oldI: number = message.oldIndex;
+          const newI: number = message.newIndex;
+
+          vscode.commands.executeCommand('runit.move', oldI, newI);
+          break;
         case "info":
           vscode.window.showInformationMessage(message.text);
           break;
@@ -84,12 +91,18 @@ export class RunItWebview implements vscode.WebviewViewProvider {
       vscode.Uri.joinPath(this._extensionUri, "node_modules", "@vscode", "codicons", "dist", "codicon.css"),
     );
 
+    // ES module version of SortableJS (the default "main" file is not an ES module)
+    const sortableUri = webview.asWebviewUri(
+      vscode.Uri.joinPath(this._extensionUri, "node_modules", "sortablejs", "modular", "sortable.esm.js"),
+    );
+
     const values: Record<string, string> = {
       cspSource: webview.cspSource,
       nonce: getNonce(),
       styleUri: styleUri.toString(),
       scriptUri: scriptUri.toString(),
       codiconsUri: codiconsUri.toString(),
+      sortableUri: sortableUri.toString(),
     };
 
     return html.replace(/\{\{(\w+)\}\}/g, (match, key) => values[key] ?? match);
