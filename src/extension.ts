@@ -1,7 +1,8 @@
 import * as vscode from 'vscode';
 import { RunItWebview } from './runit_view';
-import { getEntries, reloadEntries, removeEntry, setEntries } from './entry_store';
+import { entries, getEntries, getIndex, getSingle, overwriteEntry, reloadEntries, removeEntry, setEntries } from './entry_store';
 import Entry, { EntryType } from './models/entry';
+import { title } from 'process';
 
 export function activate(context: vscode.ExtensionContext) {
   const disposable = vscode.commands.registerCommand('runit.ping', () => {
@@ -62,7 +63,32 @@ export function activate(context: vscode.ExtensionContext) {
       vscode.window.showErrorMessage(`RunIt Delete: Entry ${entryName} sussecfully deleted.`);
     }),
     vscode.commands.registerCommand('runit.edit', async (entryName: string) => {
-      vscode.window.showErrorMessage(`Edit: not implemented yet. EntryName: ${entryName}`);
+      const vname = (v: string) => {
+        const entries = getEntries();
+
+        if (entries.filter(e => e.name === v).length > 0) {
+          return 'Name already taken';
+        }
+
+        return null;
+      };
+
+      const name = await vscode.window.showInputBox({
+        title: 'New command name',
+        prompt: 'Insert new name for the command',
+        validateInput: (v) => vname(v),
+      });
+      if (name === undefined) { return; }
+
+      const newE = getSingle(entryName);
+      const index = getIndex(entryName);
+      if (newE === undefined) { return; }
+
+      newE!.name = name;
+
+      overwriteEntry(newE, index);
+
+      vscode.window.showErrorMessage(`Edit`);
     }),
   );
 

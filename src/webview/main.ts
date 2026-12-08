@@ -75,9 +75,11 @@ function generateList(entryList: Entry[]) {
         <div class="cardin">
           <div class="name-container">
             <span class="name">${name}</span>
+            <div>
             <button class="edit-btn" data-name="${name}"><span class="codicon codicon-edit"></span></button>
             <button class="run-btn" data-name="${name}" title="Run" aria-label="Run"><span class="codicon codicon-run-compact"></span></button>
             <button class="delete-btn" data-name="${name}" title="Delete" aria-label="Delete"><span class="codicon codicon-trash"></span></button>
+            </div>
           </div>
           <div class="subcard">
             <select class="choice">

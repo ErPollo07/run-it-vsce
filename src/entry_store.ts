@@ -19,9 +19,18 @@ export function getSingle(name: string): Entry | undefined {
   return e?.clone();
 }
 
+export function getIndex(name: string): number {
+  return entries.findIndex(e => e.name === name);
+}
+
 /** Overwrite the list and worn who listen onDidChangeEntries. */
 export function setEntries(newEntries: Entry[]) {
   entries = newEntries;
+  changeEmitter.fire(entries);
+}
+
+export function overwriteEntry(entry: Entry, index: number) {
+  entries[index] = entry;
   changeEmitter.fire(entries);
 }
 
@@ -31,8 +40,7 @@ export function reloadEntries() {
 }
 
 export function removeEntry(name: string) {
-  const e = getEntries();
-  const filtered = e.filter((e) => e.name !== name);
+  const filtered = entries.filter((e) => e.name !== name);
   setEntries(filtered);
 }
 

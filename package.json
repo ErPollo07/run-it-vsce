@@ -51,11 +51,6 @@
           "group": "navigation@0"
         },
         {
-          "command": "runit.save",
-          "when": "view == runit.mainView",
-          "group": "navigation@1"
-        },
-        {
           "command": "runit.refresh",
           "when": "view == runit.mainView",
           "group": "navigation@2"
