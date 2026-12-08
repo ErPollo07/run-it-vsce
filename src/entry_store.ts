@@ -62,7 +62,7 @@ function readCommandsFromFile(): Entry[] {
   return [
     new Entry("comando 1", EntryType.Path, "test.sh"),
     new Entry("comando 2", EntryType.Path, "folder/test.sh"),
-    new Entry("comando 1", EntryType.Command, "echo 'Hello World!' > file.txt")
+    new Entry("comando 3", EntryType.Command, "echo 'Hello World!' > file.txt")
   ];
 }
 

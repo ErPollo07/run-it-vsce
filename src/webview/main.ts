@@ -28,6 +28,22 @@ document.getElementById('entry-list')?.addEventListener('click', (event) => {
   vscode.postMessage({ type: 'run', text: commandName});
 });
 
+document.getElementById('entry-list')?.addEventListener('click', (event) => {
+  const button = (event.target as HTMLElement).closest<HTMLButtonElement>('.delete-btn');
+  if (!button) { return; }
+
+  const commandName = button.dataset.name;
+  vscode.postMessage({ type: 'delete', text: commandName});
+});
+
+document.getElementById('entry-list')?.addEventListener('click', (event) => {
+  const button = (event.target as HTMLElement).closest<HTMLButtonElement>('.edit-btn');
+  if (!button) { return; }
+
+  const commandName = button.dataset.name;
+  vscode.postMessage({ type: 'edit', text: commandName});
+});
+
 // Messaggi inviati dall'estensione con webview.postMessage(...)
 window.addEventListener('message', (event) => {
   const message = event.data;
@@ -53,19 +69,24 @@ function generateList(entryList: Entry[]) {
     const content = escapeHtml(entry._content);
     const selected = (type: string) => (entry._type === type ? 'selected' : '');
 
-    // TODO Substitute the input filed for the name with a label with a modify icon next to it
-    // TODO Add the codicon to the buttons and get rid of the writing
+    // TODO Substitute the input filed for the name with a label and add a modify icon next to it
     return `
       <div class="card" data-name="${name}">
-        <input type="text" class="name" value="${name}" />
-        <div class="subcard">
-          <select class="choice">
-            <option value="${EntryType.Path}" ${selected(EntryType.Path)}>${EntryType.Path}</option>
-            <option value="${EntryType.Command}" ${selected(EntryType.Command)}>${EntryType.Command}</option>
-          </select>
-          <input type="text" class="content" value="${content}" />
-          <button class="run-btn" data-name="${name}">Run</button>
-          <button class="handle">Handle</button>
+        <button class="handle" title="Drag" aria-label="Drag"><span class="codicon codicon-gripper"></span></button>
+        <div class="cardin">
+          <div class="name-container">
+            <span class="name">${name}</span>
+            <button class="edit-btn" data-name="${name}"><span class="codicon codicon-edit"></span></button>
+            <button class="run-btn" data-name="${name}" title="Run" aria-label="Run"><span class="codicon codicon-run-compact"></span></button>
+            <button class="delete-btn" data-name="${name}" title="Delete" aria-label="Delete"><span class="codicon codicon-trash"></span></button>
+          </div>
+          <div class="subcard">
+            <select class="choice">
+              <option value="${EntryType.Path}" ${selected(EntryType.Path)}>${EntryType.Path}</option>
+              <option value="${EntryType.Command}" ${selected(EntryType.Command)}>${EntryType.Command}</option>
+            </select>
+            <input type="text" class="content" value="${content}" />
+          </div>
         </div>
       </div>
     `;

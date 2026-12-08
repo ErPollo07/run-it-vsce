@@ -22,6 +22,7 @@ export class RunItWebview implements vscode.WebviewViewProvider {
       localResourceRoots: [
       vscode.Uri.joinPath(this._extensionUri, "media"),
         vscode.Uri.joinPath(this._extensionUri, "out", "webview"),
+        vscode.Uri.joinPath(this._extensionUri, "node_modules", "@vscode", "codicons", "dist"),
       ],
     };
 
@@ -42,13 +43,24 @@ export class RunItWebview implements vscode.WebviewViewProvider {
           // The webview script is loaded and listening: now the first list can be sent
           webviewView.webview.postMessage({ type: "entries", list: getEntries() });
           break;
-        case "run": {
-          const entryName = message.text;
-          if (entryName === undefined) { break; }
+        case "run":
+          const entryNamer = message.text;
+          if (entryNamer === undefined) { break; }
 
-          vscode.commands.executeCommand('runit.run', entryName);
+          vscode.commands.executeCommand('runit.run', entryNamer);
           break;
-        }
+        case "delete":
+          const entryNamed = message.text;
+          if (entryNamed === undefined) { break; }
+
+          vscode.commands.executeCommand('runit.delete', entryNamed);
+          break;
+        case "edit":
+          const entryNamee = message.text;
+          if (entryNamee === undefined) { break; }
+
+          vscode.commands.executeCommand('runit.edit', entryNamee);
+          break;
         case "info":
           vscode.window.showInformationMessage(message.text);
           break;
@@ -68,11 +80,16 @@ export class RunItWebview implements vscode.WebviewViewProvider {
       vscode.Uri.joinPath(this._extensionUri, "out", "webview", "main.js"),
     );
 
+    const codiconsUri = webview.asWebviewUri(
+      vscode.Uri.joinPath(this._extensionUri, "node_modules", "@vscode", "codicons", "dist", "codicon.css"),
+    );
+
     const values: Record<string, string> = {
       cspSource: webview.cspSource,
       nonce: getNonce(),
       styleUri: styleUri.toString(),
       scriptUri: scriptUri.toString(),
+      codiconsUri: codiconsUri.toString(),
     };
 
     return html.replace(/\{\{(\w+)\}\}/g, (match, key) => values[key] ?? match);

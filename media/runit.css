@@ -1,6 +1,11 @@
 
 .card {
   display: flex;
+  flex-direction: row;
+}
+
+.cardin {
+  display: flex;
   flex-direction: column;
 }
 
