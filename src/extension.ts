@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
 import { RunItWebview } from './runit_view';
-import { entries, getEntries, getFromIndex, getIndex, getSingle, move, overwriteEntry, reloadEntries, removeEntry, setEntries } from './entry_store';
-import Entry, { EntryType } from './models/entry';
+import { getEntries, getIndex, getSingle, move, overwriteEntry, reloadEntries, removeEntry, setEntries } from './entry_store';
+import Entry, { EntryType, resolveEntryType } from './models/entry';
 
 export function activate(context: vscode.ExtensionContext) {
   const disposable = vscode.commands.registerCommand('runit.ping', () => {
@@ -90,7 +90,29 @@ export function activate(context: vscode.ExtensionContext) {
     }),
     vscode.commands.registerCommand('runit.move', (oldIndex: number, newIndex: number) => {
       move(oldIndex, newIndex);
-    })
+    }),
+    vscode.commands.registerCommand('runit.contentChange', (entryName: string, value: string) => {
+      const e = getSingle(entryName);
+      if (e === undefined) { return; }
+
+      const i = getIndex(entryName);
+
+      e!.content = value;
+
+      overwriteEntry(e, i);
+    }),
+    vscode.commands.registerCommand('runit.typeChange', (entryName: string, type: string) => {
+      const e = getSingle(entryName);
+      if (e === undefined) { return; }
+
+      const i = getIndex(entryName);
+
+      e!.type = resolveEntryType(type);
+
+      vscode.window.showInformationMessage(`Entry '${e.name}' has changed into '${e.type}'`);
+
+      overwriteEntry(e, i);
+    }),
   );
 
   const provider = new RunItWebview(context.extensionUri);

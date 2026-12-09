@@ -4,13 +4,13 @@ class Entry {
   private _content: string;
 
   constructor(name: string, type: EntryType, content: string) {
-    this._name = name;
+    this._name = name.trim();
     this._type = type;
-    this._content = content;
+    this._content = content.trim();
   }
 
   set name(n: string) {
-    this._name = n;
+    this._name = n.trim();
   }
 
   get name() {
@@ -26,7 +26,7 @@ class Entry {
   }
 
   set content(c: string) {
-    this._content = c;
+    this._content = c.trim();
   }
 
   get content() {
@@ -65,7 +65,17 @@ class Entry {
 export enum EntryType {
   Path = "Path",
   Command = "Command",
+  Undefined = "Undefined",
 }
 
+export function resolveEntryType(s: string): EntryType {
+  if (s === "Path") {
+    return EntryType.Path;
+  } else if (s === "Command") {
+    return EntryType.Command;
+  } else {
+    return EntryType.Undefined;
+  }
+}
 
 export default Entry;

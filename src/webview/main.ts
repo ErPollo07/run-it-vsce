@@ -30,6 +30,7 @@ var sortable = Sortable.create(sortable_entry_list, {
 
 // One listener on the container (event delegation): it also works for the cards
 // created later with innerHTML, which would not have their own listeners
+// Run
 document.getElementById('entry-list')?.addEventListener('click', (event) => {
   const button = (event.target as HTMLElement).closest<HTMLButtonElement>('.run-btn');
   if (!button) { return; }
@@ -38,6 +39,7 @@ document.getElementById('entry-list')?.addEventListener('click', (event) => {
   vscode.postMessage({ type: 'run', text: commandName});
 });
 
+// Delete
 document.getElementById('entry-list')?.addEventListener('click', (event) => {
   const button = (event.target as HTMLElement).closest<HTMLButtonElement>('.delete-btn');
   if (!button) { return; }
@@ -46,12 +48,36 @@ document.getElementById('entry-list')?.addEventListener('click', (event) => {
   vscode.postMessage({ type: 'delete', text: commandName});
 });
 
+// Edit
 document.getElementById('entry-list')?.addEventListener('click', (event) => {
   const button = (event.target as HTMLElement).closest<HTMLButtonElement>('.edit-btn');
   if (!button) { return; }
 
   const commandName = button.dataset.name;
   vscode.postMessage({ type: 'edit', text: commandName});
+});
+
+// Input
+document.getElementById('entry-list')?.addEventListener('input', (event) => {
+  const input = (event.target as HTMLElement).closest<HTMLButtonElement>('.content');
+  if (!input) { return; }
+
+  const entryName = input?.dataset.name;
+  const value = input?.value;
+
+  vscode.postMessage({ type: 'contentChange', entryName: entryName, value: value});
+});
+
+document.getElementById('entry-list')?.addEventListener('input', (event) => {
+  const select = (event.target as HTMLElement).closest<HTMLButtonElement>('.typeSelector');
+  if (!select) { return; }
+
+  const entryName = select?.dataset.name;
+  const value = select?.value;
+  if (value === undefined) { return; }
+
+
+  vscode.postMessage({ type: 'typeChange', entryName: entryName, typeValue: value});
 });
 
 // Messaggi inviati dall'estensione con webview.postMessage(...)
@@ -86,17 +112,17 @@ function generateList(entryList: Entry[]) {
           <div class="name-container">
             <span class="name">${name}</span>
             <div>
-            <button class="edit-btn" data-name="${name}"><span class="codicon codicon-edit"></span></button>
+            <button class="edit-btn" data-name="${name}"><span class="codicon codicon-edit-compact"></span></button>
             <button class="run-btn" data-name="${name}" title="Run" aria-label="Run"><span class="codicon codicon-run-compact"></span></button>
             <button class="delete-btn" data-name="${name}" title="Delete" aria-label="Delete"><span class="codicon codicon-trash"></span></button>
             </div>
           </div>
           <div class="subcard">
-            <select class="choice">
+            <select class="typeSelector" data-name="${name}">
               <option value="${EntryType.Path}" ${selected(EntryType.Path)}>${EntryType.Path}</option>
               <option value="${EntryType.Command}" ${selected(EntryType.Command)}>${EntryType.Command}</option>
             </select>
-            <input type="text" class="content" value="${content}" />
+            <input type="text" class="content" value="${content}" data-name="${name}"/>
           </div>
         </div>
       </div>

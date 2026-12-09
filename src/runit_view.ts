@@ -39,35 +39,48 @@ export class RunItWebview implements vscode.WebviewViewProvider {
 
     // Handle messages from the webview
     webviewView.webview.onDidReceiveMessage((message) => {
+      var entryName = "";
+
       switch (message.type) {
         case "ready":
           // The webview script is loaded and listening: now the first list can be sent
           webviewView.webview.postMessage({ type: "entries", list: getEntries() });
           break;
         case "run":
-          const entryNamer = message.text;
-          if (entryNamer === undefined) { break; }
+          entryName = message.text;
+          if (entryName === undefined) { break; }
 
-          vscode.commands.executeCommand('runit.run', entryNamer);
+          vscode.commands.executeCommand('runit.run', entryName);
           break;
         case "delete":
-          const entryNamed = message.text;
-          if (entryNamed === undefined) { break; }
+          entryName = message.text;
+          if (entryName === undefined) { break; }
 
-          vscode.commands.executeCommand('runit.delete', entryNamed);
+          vscode.commands.executeCommand('runit.delete', entryName);
           break;
         case "edit":
-          const entryNamee = message.text;
-          if (entryNamee === undefined) { break; }
+          entryName = message.text;
+          if (entryName === undefined) { break; }
 
-          vscode.commands.executeCommand('runit.edit', entryNamee);
+          vscode.commands.executeCommand('runit.edit', entryName);
           break;
-        case "move":
-          const oldI: number = message.oldIndex;
-          const newI: number = message.newIndex;
+          case "move":
+            const oldI: number = message.oldIndex;
+            const newI: number = message.newIndex;
 
-          vscode.commands.executeCommand('runit.move', oldI, newI);
-          break;
+            vscode.commands.executeCommand('runit.move', oldI, newI);
+            break;
+            case "contentChange":
+              entryName = message.entryName;
+              const value = message.value;
+
+              vscode.commands.executeCommand('runit.contentChange', entryName, value);
+              break;
+            case "typeChange":
+              entryName = message.entryName;
+              const typeV = message.typeValue;
+
+              vscode.commands.executeCommand('runit.typeChange', entryName, typeV);
         case "info":
           vscode.window.showInformationMessage(message.text);
           break;
