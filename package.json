@@ -56,6 +56,33 @@
           "group": "navigation@2"
         }
       ]
+    },
+    "configuration": {
+      "title": "RunIt",
+      "properties": {
+        "runit.commands": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "Path",
+                  "Command"
+                ]
+              },
+              "content": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
     }
   },
   "scripts": {

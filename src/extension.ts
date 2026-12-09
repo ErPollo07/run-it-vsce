@@ -1,6 +1,6 @@
 import * as vscode from 'vscode';
 import { RunItWebview } from './runit_view';
-import { getEntries, getIndex, getSingle, move, overwriteEntry, reloadEntries, removeEntry, setEntries } from './entry_store';
+import { getEntries, getIndex, getSingle, move, onDidChangeEntries, onReloadEntries, overwriteEntry, reloadEntries, removeEntry, saveEntries, setEntries } from './entry_store';
 import Entry, { EntryType, resolveEntryType } from './models/entry';
 
 export function activate(context: vscode.ExtensionContext) {
@@ -112,6 +112,15 @@ export function activate(context: vscode.ExtensionContext) {
       vscode.window.showInformationMessage(`Entry '${e.name}' has changed into '${e.type}'`);
 
       overwriteEntry(e, i);
+    }),
+  );
+
+  context.subscriptions.push(
+    // saveEntries is async: without catch an error would be lost silently
+    onDidChangeEntries(() => {
+      saveEntries().catch((err) => {
+        vscode.window.showErrorMessage(`RunIt: unable to save the commands. ${err}`);
+      });
     }),
   );
 

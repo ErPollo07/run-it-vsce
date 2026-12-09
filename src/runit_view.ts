@@ -1,6 +1,6 @@
 import * as vscode from "vscode";
 import * as fs from "fs";
-import { getEntries, getSingle, onDidChangeEntries } from "./entry_store";
+import { getEntries, onDidChangeEntries, onReloadEntries } from "./entry_store";
 
 export class RunItWebview implements vscode.WebviewViewProvider {
   public static readonly viewType = "runit.mainView";
@@ -36,6 +36,11 @@ export class RunItWebview implements vscode.WebviewViewProvider {
       webviewView.webview.postMessage({ type: "entries", list: entryList });
     });
     webviewView.onDidDispose(() => changeListener.dispose());
+
+    const reloadListener = onReloadEntries((entryList) => {
+      webviewView.webview.postMessage({ type: 'entries', list: entryList});
+    });
+    webviewView.onDidDispose(() => reloadListener.dispose());
 
     // Handle messages from the webview
     webviewView.webview.onDidReceiveMessage((message) => {

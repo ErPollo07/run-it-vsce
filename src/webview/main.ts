@@ -58,8 +58,11 @@ document.getElementById('entry-list')?.addEventListener('click', (event) => {
 });
 
 // Input
-document.getElementById('entry-list')?.addEventListener('input', (event) => {
-  const input = (event.target as HTMLElement).closest<HTMLButtonElement>('.content');
+// 'change' instead of 'input': it fires when the user confirms (Enter or leaving the field),
+// not at every key. Each message rewrites settings.json and redraws the list,
+// and redrawing replaces the input element, so with 'input' the focus was lost at every character
+document.getElementById('entry-list')?.addEventListener('change', (event) => {
+  const input = (event.target as HTMLElement).closest<HTMLInputElement>('.content');
   if (!input) { return; }
 
   const entryName = input?.dataset.name;
