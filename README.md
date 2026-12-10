@@ -87,3 +87,7 @@ You can also edit this list by hand: VS Code suggests the fields while you type.
 ## Release Notes
 
 See the [CHANGELOG](CHANGELOG.md).
+
+## License
+
+RunIt is released under the [GNU Affero General Public License v3.0 or later](LICENSE).

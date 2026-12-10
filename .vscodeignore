@@ -10,3 +10,11 @@ vsc-extension-quickstart.md
 **/*.ts
 **/.vscode-test.*
 **/*.tsbuildinfo
+
+# Development files, not needed in the published extension
+mock/**
+images/**
+ignore/**
+assets/**
+README-Exstension.md
+README-Technical.md
