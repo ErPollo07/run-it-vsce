@@ -1,7 +1,8 @@
 {
   "name": "runit",
   "displayName": "RunIt",
-  "description": "",
+  "publisher": "erpollo07",
+  "description": "Save the commands you run every day and launch them with one click",
   "version": "0.0.1",
   "engines": {
     "vscode": "^1.146.0"
@@ -67,20 +68,20 @@
             "type": "object",
             "properties": {
               "name": {
-                "type": "string"
-              },
-              "type": {
                 "type": "string",
-                "enum": [
-                  "Path",
-                  "Command"
-                ]
+                "description": "Unique name of the command, shown on its card."
               },
               "content": {
-                "type": "string"
+                "type": "string",
+                "description": "The command line sent to the terminal."
               }
-            }
-          }
+            },
+            "required": [
+              "name",
+              "content"
+            ]
+          },
+          "description": "The commands of this workspace shown in the RunIt panel."
         }
       }
     }

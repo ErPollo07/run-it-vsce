@@ -17,7 +17,7 @@ If possible put the html and js code in separate files (not it runit_view.ts fil
 ## v0.0.3
 
 Create a prototype list save in the code. The code have to visualize that list. Make the three button - add, save, refresh - work.
-For now the commands cannot be run and fuck all the styling.
+For now the commands cannot be run and the styling isn't done.
 
 ## v0.0.4
 

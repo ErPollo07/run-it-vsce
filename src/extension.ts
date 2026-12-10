@@ -57,8 +57,6 @@ export function activate(context: vscode.ExtensionContext) {
     }),
     vscode.commands.registerCommand('runit.delete', async (entryName: string) => {
       removeEntry(entryName);
-
-      vscode.window.showErrorMessage(`RunIt Delete: Entry ${entryName} sussecfully deleted.`);
     }),
     vscode.commands.registerCommand('runit.edit', async (entryName: string) => {
       const vname = (v: string) => {
@@ -85,8 +83,6 @@ export function activate(context: vscode.ExtensionContext) {
       newE!.name = name;
 
       overwriteEntry(newE, index);
-
-      vscode.window.showErrorMessage(`Edit`);
     }),
     vscode.commands.registerCommand('runit.move', (oldIndex: number, newIndex: number) => {
       move(oldIndex, newIndex);
@@ -103,6 +99,7 @@ export function activate(context: vscode.ExtensionContext) {
     }),
   );
 
+  // Close terminal if the terminal is closed with the trash icon
   context.subscriptions.push(
     vscode.window.onDidCloseTerminal((t) => {
       if (t === runTerminal) { runTerminal = undefined; }
@@ -133,7 +130,7 @@ export function activate(context: vscode.ExtensionContext) {
 }
 
 function getTerminal(): vscode.Terminal {
-  if (runTerminal && runTerminal.exitStatus !== undefined) {
+  if (runTerminal && runTerminal.exitStatus === undefined) {
     return runTerminal;
   }
 
