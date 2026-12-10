@@ -1,11 +1,9 @@
 class Entry {
   private _name: string;
-  private _type: EntryType;
   private _content: string;
 
-  constructor(name: string, type: EntryType, content: string) {
+  constructor(name: string, content: string) {
     this._name = name.trim();
-    this._type = type;
     this._content = content.trim();
   }
 
@@ -15,14 +13,6 @@ class Entry {
 
   get name() {
     return this._name;
-  }
-
-  set type(t: EntryType) {
-    this._type = t;
-  }
-
-  get type() {
-    return this._type;
   }
 
   set content(c: string) {
@@ -39,7 +29,7 @@ class Entry {
    * @returns A clone of the class
    */
   clone(): Entry {
-    return new Entry(this.name, this.type, this._content);
+    return new Entry(this.name, this._content);
   }
 
   /**
@@ -57,25 +47,9 @@ class Entry {
   }
 
   toString(): string {
-    return `{ name: ${this.name}, type: ${this.type}, content: ${this.content}}`;
+    return `{ name: ${this.name}, content: ${this.content}}`;
   }
 }
 
-
-export enum EntryType {
-  Path = "Path",
-  Command = "Command",
-  Undefined = "Undefined",
-}
-
-export function resolveEntryType(s: string): EntryType {
-  if (s === "Path") {
-    return EntryType.Path;
-  } else if (s === "Command") {
-    return EntryType.Command;
-  } else {
-    return EntryType.Undefined;
-  }
-}
 
 export default Entry;

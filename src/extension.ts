@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
 import { RunItWebview } from './runit_view';
 import { getEntries, getIndex, getSingle, move, onDidChangeEntries, onReloadEntries, overwriteEntry, reloadEntries, removeEntry, saveEntries, setEntries } from './entry_store';
-import Entry, { EntryType, resolveEntryType } from './models/entry';
+import Entry from './models/entry';
 
 export function activate(context: vscode.ExtensionContext) {
   const disposable = vscode.commands.registerCommand('runit.ping', () => {
@@ -28,35 +28,29 @@ export function activate(context: vscode.ExtensionContext) {
 
       // Get the name
       const name = await vscode.window.showInputBox({
-        title: 'New command (1/3)',
+        title: 'New command (1/2)',
         prompt: 'Command name',
         validateInput: (v) => vname(v),
       });
       if (name === undefined) { return; } // Esc
 
-      // Get
-      const type = await vscode.window.showQuickPick(
-        [
-          { label: 'Path', description: 'Path to a script (.sh, .ps1)', value: EntryType.Path },
-          { label: 'Command', description: 'Terminal command', value: EntryType.Command },
-        ],
-        { title: 'New Command (2/3)', placeHolder: 'Chose the type' },
-      );
-      if (!type) { return; }
 
       const content = await vscode.window.showInputBox({
-        title: 'New Command (3/3)',
-        prompt: type.value === EntryType.Path ? 'Path of the script' : 'Command to execute',
+        title: 'New Command (2/2)',
+        prompt: 'Command to execute',
       });
       if (content === undefined) { return; }
 
-      setEntries([...getEntries(), new Entry(name, type.value, content)]);
+      setEntries([...getEntries(), new Entry(name, content)]);
     }),
     vscode.commands.registerCommand('runit.run', async (entryName: string) => {
       const entry = getSingle(entryName);
       if (entry === undefined) { return; }
 
-      const terminal = vscode.window.createTerminal("RunIt terminal", "cwd");
+      const terminal = vscode.window.createTerminal({
+        name: "RunIt terminal",
+        cwd: vscode.workspace.workspaceFolders?.[0]?.uri.fsPath,
+      });
 
       terminal.show();
       terminal.sendText(entry.content, true);
@@ -104,18 +98,6 @@ export function activate(context: vscode.ExtensionContext) {
       const i = getIndex(entryName);
 
       e!.content = value;
-
-      overwriteEntry(e, i);
-    }),
-    vscode.commands.registerCommand('runit.typeChange', (entryName: string, type: string) => {
-      const e = getSingle(entryName);
-      if (e === undefined) { return; }
-
-      const i = getIndex(entryName);
-
-      e!.type = resolveEntryType(type);
-
-      vscode.window.showInformationMessage(`Entry '${e.name}' has changed into '${e.type}'`);
 
       overwriteEntry(e, i);
     }),

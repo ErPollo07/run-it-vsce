@@ -1,5 +1,5 @@
 import * as vscode from "vscode";
-import Entry, { EntryType } from "./models/entry";
+import Entry from "./models/entry";
 
 // State of the module: only one copy exists, shared with anyone who import this file
 export let entries: Entry[] = [];
@@ -77,7 +77,6 @@ export function removeEntry(name: string) {
 export async function saveEntries() {
   const value = entries.map((e) => ({
     name: e.name,
-    type: e.type.toString(),
     content: e.content,
   }));
 
@@ -116,7 +115,7 @@ function readCommandsFromFile(): Entry[] {
   }
 
   const entryList = v.map((entry) => {
-    return new Entry(entry.name, entry.type, entry.content);
+    return new Entry(entry.name, entry.content);
   });
 
   return entryList;

@@ -11,14 +11,9 @@ const vscode = acquireVsCodeApi();
 
 type Entry = {
   _name: string,
-  _type: "Path" | "Command",
   _content: string,
 }
 
-const EntryType = {
-  Path: "Path",
-  Command: "Command"
-};
 
 var sortable_entry_list = document.getElementById("entry-list")!;
 var sortable = Sortable.create(sortable_entry_list, {
@@ -71,18 +66,6 @@ document.getElementById('entry-list')?.addEventListener('change', (event) => {
   vscode.postMessage({ type: 'contentChange', entryName: entryName, value: value});
 });
 
-document.getElementById('entry-list')?.addEventListener('input', (event) => {
-  const select = (event.target as HTMLElement).closest<HTMLButtonElement>('.typeSelector');
-  if (!select) { return; }
-
-  const entryName = select?.dataset.name;
-  const value = select?.value;
-  if (value === undefined) { return; }
-
-
-  vscode.postMessage({ type: 'typeChange', entryName: entryName, typeValue: value});
-});
-
 // Messaggi inviati dall'estensione con webview.postMessage(...)
 window.addEventListener('message', (event) => {
   const message = event.data;
@@ -106,7 +89,6 @@ function generateList(entryList: Entry[]) {
   const html = entryList.map((entry) => {
     const name = escapeHtml(entry._name);
     const content = escapeHtml(entry._content);
-    const selected = (type: string) => (entry._type === type ? 'selected' : '');
 
     return `
       <div class="card" data-name="${name}">
@@ -120,13 +102,7 @@ function generateList(entryList: Entry[]) {
             <button class="delete-btn" data-name="${name}" title="Delete" aria-label="Delete"><span class="codicon codicon-trash"></span></button>
             </div>
           </div>
-          <div class="subcard">
-            <select class="typeSelector" data-name="${name}">
-              <option value="${EntryType.Path}" ${selected(EntryType.Path)}>${EntryType.Path}</option>
-              <option value="${EntryType.Command}" ${selected(EntryType.Command)}>${EntryType.Command}</option>
-            </select>
-            <input type="text" class="content" value="${content}" data-name="${name}"/>
-          </div>
+          <input type="text" class="content" value="${content}" data-name="${name}"/>
         </div>
       </div>
     `;

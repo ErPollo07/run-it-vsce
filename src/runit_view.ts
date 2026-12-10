@@ -20,10 +20,21 @@ export class RunItWebview implements vscode.WebviewViewProvider {
     webviewView.webview.options = {
       enableScripts: true,
       localResourceRoots: [
-      vscode.Uri.joinPath(this._extensionUri, "media"),
+        vscode.Uri.joinPath(this._extensionUri, "media"),
         vscode.Uri.joinPath(this._extensionUri, "out", "webview"),
-        vscode.Uri.joinPath(this._extensionUri, "node_modules", "@vscode", "codicons", "dist"),
-        vscode.Uri.joinPath(this._extensionUri, "node_modules", "sortablejs", "modular"),
+        vscode.Uri.joinPath(
+          this._extensionUri,
+          "node_modules",
+          "@vscode",
+          "codicons",
+          "dist",
+        ),
+        vscode.Uri.joinPath(
+          this._extensionUri,
+          "node_modules",
+          "sortablejs",
+          "modular",
+        ),
       ],
     };
 
@@ -38,7 +49,7 @@ export class RunItWebview implements vscode.WebviewViewProvider {
     webviewView.onDidDispose(() => changeListener.dispose());
 
     const reloadListener = onReloadEntries((entryList) => {
-      webviewView.webview.postMessage({ type: 'entries', list: entryList});
+      webviewView.webview.postMessage({ type: "entries", list: entryList });
     });
     webviewView.onDidDispose(() => reloadListener.dispose());
 
@@ -49,43 +60,51 @@ export class RunItWebview implements vscode.WebviewViewProvider {
       switch (message.type) {
         case "ready":
           // The webview script is loaded and listening: now the first list can be sent
-          webviewView.webview.postMessage({ type: "entries", list: getEntries() });
+          webviewView.webview.postMessage({
+            type: "entries",
+            list: getEntries(),
+          });
           break;
         case "run":
           entryName = message.text;
-          if (entryName === undefined) { break; }
+          if (entryName === undefined) {
+            break;
+          }
 
-          vscode.commands.executeCommand('runit.run', entryName);
+          vscode.commands.executeCommand("runit.run", entryName);
           break;
         case "delete":
           entryName = message.text;
-          if (entryName === undefined) { break; }
+          if (entryName === undefined) {
+            break;
+          }
 
-          vscode.commands.executeCommand('runit.delete', entryName);
+          vscode.commands.executeCommand("runit.delete", entryName);
           break;
         case "edit":
           entryName = message.text;
-          if (entryName === undefined) { break; }
-
-          vscode.commands.executeCommand('runit.edit', entryName);
-          break;
-          case "move":
-            const oldI: number = message.oldIndex;
-            const newI: number = message.newIndex;
-
-            vscode.commands.executeCommand('runit.move', oldI, newI);
+          if (entryName === undefined) {
             break;
-            case "contentChange":
-              entryName = message.entryName;
-              const value = message.value;
+          }
 
-              vscode.commands.executeCommand('runit.contentChange', entryName, value);
-              break;
-            case "typeChange":
-              entryName = message.entryName;
-              const typeV = message.typeValue;
+          vscode.commands.executeCommand("runit.edit", entryName);
+          break;
+        case "move":
+          const oldI: number = message.oldIndex;
+          const newI: number = message.newIndex;
 
-              vscode.commands.executeCommand('runit.typeChange', entryName, typeV);
+          vscode.commands.executeCommand("runit.move", oldI, newI);
+          break;
+        case "contentChange":
+          entryName = message.entryName;
+          const value = message.value;
+
+          vscode.commands.executeCommand(
+            "runit.contentChange",
+            entryName,
+            value,
+          );
+          break;
         case "info":
           vscode.window.showInformationMessage(message.text);
           break;
@@ -94,7 +113,11 @@ export class RunItWebview implements vscode.WebviewViewProvider {
   }
 
   private _getHtmlForWebview(webview: vscode.Webview): string {
-    const htmlPath = vscode.Uri.joinPath(this._extensionUri, "media", "runit.html");
+    const htmlPath = vscode.Uri.joinPath(
+      this._extensionUri,
+      "media",
+      "runit.html",
+    );
     const html = fs.readFileSync(htmlPath.fsPath, "utf8");
 
     // La webview non può caricare percorsi su disco: vanno convertiti in URI webview
@@ -106,12 +129,25 @@ export class RunItWebview implements vscode.WebviewViewProvider {
     );
 
     const codiconsUri = webview.asWebviewUri(
-      vscode.Uri.joinPath(this._extensionUri, "node_modules", "@vscode", "codicons", "dist", "codicon.css"),
+      vscode.Uri.joinPath(
+        this._extensionUri,
+        "node_modules",
+        "@vscode",
+        "codicons",
+        "dist",
+        "codicon.css",
+      ),
     );
 
     // ES module version of SortableJS (the default "main" file is not an ES module)
     const sortableUri = webview.asWebviewUri(
-      vscode.Uri.joinPath(this._extensionUri, "node_modules", "sortablejs", "modular", "sortable.esm.js"),
+      vscode.Uri.joinPath(
+        this._extensionUri,
+        "node_modules",
+        "sortablejs",
+        "modular",
+        "sortable.esm.js",
+      ),
     );
 
     const values: Record<string, string> = {
@@ -128,7 +164,8 @@ export class RunItWebview implements vscode.WebviewViewProvider {
 }
 
 function getNonce(): string {
-  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+  const chars =
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
   let nonce = "";
   for (let i = 0; i < 32; i++) {
     nonce += chars.charAt(Math.floor(Math.random() * chars.length));
