@@ -1,22 +1,154 @@
+/*
+ * Every color comes from the active theme through the --vscode-* variables,
+ * so the panel adapts to light, dark and high contrast themes.
+ * Full list: https://code.visualstudio.com/api/references/theme-color
+ * (in CSS a dot becomes a dash: input.background -> --vscode-input-background)
+ */
+
+body {
+  padding: 8px;
+  color: var(--vscode-foreground);
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size);
+}
+
+/* ---------- List ---------- */
+
+.commands-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Shown when there are no commands */
+.commands-list:empty::before {
+  content: "No commands yet. Use the + button to add one.";
+  color: var(--vscode-descriptionForeground);
+  font-style: italic;
+}
+
+/* ---------- Card ---------- */
 
 .card {
   display: flex;
   flex-direction: row;
+  align-items: stretch;
+  gap: 4px;
+  padding: 6px 6px 6px 2px;
+  border: 1px solid var(--vscode-contrastBorder, var(--vscode-panel-border));
+  border-radius: 4px;
+}
+
+.card:hover {
+  background: var(--vscode-list-hoverBackground);
 }
 
 .cardin {
   display: flex;
   flex-direction: column;
-}
-
-.subcard {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-evenly;
+  gap: 4px;
+  flex: 1;
+  min-width: 0; /* lets the name be cut with "..." instead of widening the card */
 }
 
 .name-container {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+}
+
+.name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 2px;
+}
+
+/* ---------- Icon buttons (same look as the toolbar buttons of VS Code) ---------- */
+
+.card button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--vscode-icon-foreground);
+  cursor: pointer;
+}
+
+.card button:hover {
+  background: var(--vscode-toolbar-hoverBackground);
+}
+
+.card button:focus-visible {
+  outline: 1px solid var(--vscode-focusBorder);
+  outline-offset: -1px;
+}
+
+.run-btn {
+  color: var(--vscode-debugIcon-startForeground) !important;
+}
+
+.delete-btn {
+  color: var(--vscode-errorForeground) !important;
+}
+
+/* The drag handle takes the whole height of the card */
+.card .handle {
+  height: auto;
+  width: 16px;
+  color: var(--vscode-descriptionForeground);
+  cursor: grab;
+}
+
+.card .handle:hover {
+  background: transparent;
+  color: var(--vscode-foreground);
+}
+
+/* ---------- Content input (same look as the inputs of VS Code) ---------- */
+
+.content {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 3px 6px;
+  border: 1px solid var(--vscode-input-border, transparent);
+  border-radius: 2px;
+  background: var(--vscode-input-background);
+  color: var(--vscode-input-foreground);
+  font-family: var(--vscode-editor-font-family);
+  font-size: var(--vscode-editor-font-size);
+}
+
+.content::placeholder {
+  color: var(--vscode-input-placeholderForeground);
+}
+
+.content:focus {
+  outline: 1px solid var(--vscode-focusBorder);
+  outline-offset: -1px;
+}
+
+/* ---------- Drag and drop (classes added by SortableJS) ---------- */
+
+/* Placeholder that shows where the card will be dropped */
+.sortable-ghost {
+  opacity: 0.4;
+  background: var(--vscode-list-dropBackground);
+}
+
+.sortable-chosen .handle {
+  cursor: grabbing;
 }

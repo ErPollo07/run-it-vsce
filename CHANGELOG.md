@@ -26,3 +26,7 @@ Save the path or commands in a file json in .vscode/ folder.
 ## v0.0.5
 
 Make the commands runnable.
+
+## v0.0.6
+
+Create style for the elements

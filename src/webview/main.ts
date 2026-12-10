@@ -95,14 +95,14 @@ function generateList(entryList: Entry[]) {
         <button class="handle" title="Drag" aria-label="Drag"><span class="codicon codicon-gripper"></span></button>
         <div class="cardin">
           <div class="name-container">
-            <span class="name">${name}</span>
-            <div>
-            <button class="edit-btn" data-name="${name}"><span class="codicon codicon-edit-compact"></span></button>
+            <span class="name" title="${name}">${name}</span>
+            <div class="actions">
+            <button class="edit-btn" data-name="${name}" title="Rename" aria-label="Rename"><span class="codicon codicon-edit-compact"></span></button>
             <button class="run-btn" data-name="${name}" title="Run" aria-label="Run"><span class="codicon codicon-run-compact"></span></button>
             <button class="delete-btn" data-name="${name}" title="Delete" aria-label="Delete"><span class="codicon codicon-trash"></span></button>
             </div>
           </div>
-          <input type="text" class="content" value="${content}" data-name="${name}"/>
+          <input type="text" class="content" value="${content}" data-name="${name}" placeholder="Command to run" spellcheck="false"/>
         </div>
       </div>
     `;
