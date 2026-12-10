@@ -1,7 +1,10 @@
 import * as vscode from 'vscode';
 import { RunItWebview } from './runit_view';
-import { getEntries, getIndex, getSingle, move, onDidChangeEntries, onReloadEntries, overwriteEntry, reloadEntries, removeEntry, saveEntries, setEntries } from './entry_store';
+import { getEntries, getIndex, getSingle, move, onDidChangeEntries, overwriteEntry, reloadEntries, removeEntry, saveEntries, setEntries } from './entry_store';
 import Entry from './models/entry';
+
+const TERMINAL_NAME = "RunIt";
+let runTerminal: vscode.Terminal | undefined;
 
 export function activate(context: vscode.ExtensionContext) {
   const disposable = vscode.commands.registerCommand('runit.ping', () => {
@@ -47,10 +50,7 @@ export function activate(context: vscode.ExtensionContext) {
       const entry = getSingle(entryName);
       if (entry === undefined) { return; }
 
-      const terminal = vscode.window.createTerminal({
-        name: "RunIt terminal",
-        cwd: vscode.workspace.workspaceFolders?.[0]?.uri.fsPath,
-      });
+      const terminal = getTerminal();
 
       terminal.show();
       terminal.sendText(entry.content, true);
@@ -103,6 +103,12 @@ export function activate(context: vscode.ExtensionContext) {
     }),
   );
 
+  context.subscriptions.push(
+    vscode.window.onDidCloseTerminal((t) => {
+      if (t === runTerminal) { runTerminal = undefined; }
+    })
+  );
+
   // Save entries at every change
   context.subscriptions.push(
     // saveEntries is async: without catch an error would be lost silently
@@ -124,6 +130,22 @@ export function activate(context: vscode.ExtensionContext) {
   );
 
   reloadEntries();
+}
+
+function getTerminal(): vscode.Terminal {
+  if (runTerminal && runTerminal.exitStatus !== undefined) {
+    return runTerminal;
+  }
+
+  runTerminal = vscode.window.terminals.find(
+    (t) => t.name === TERMINAL_NAME && t.exitStatus === undefined
+  ) ??
+  vscode.window.createTerminal({
+    name: TERMINAL_NAME,
+    cwd: vscode.workspace.workspaceFolders?.[0]?.uri
+  });
+
+  return runTerminal;
 }
 
 
