@@ -53,7 +53,13 @@ export function activate(context: vscode.ExtensionContext) {
       setEntries([...getEntries(), new Entry(name, type.value, content)]);
     }),
     vscode.commands.registerCommand('runit.run', async (entryName: string) => {
-      vscode.window.showErrorMessage(`Run: not implemented yet. Entry name ${entryName}`);
+      const entry = getSingle(entryName);
+      if (entry === undefined) { return; }
+
+      const terminal = vscode.window.createTerminal("RunIt terminal", "cwd");
+
+      terminal.show();
+      terminal.sendText(entry.content, true);
     }),
     vscode.commands.registerCommand('runit.delete', async (entryName: string) => {
       removeEntry(entryName);
@@ -115,6 +121,7 @@ export function activate(context: vscode.ExtensionContext) {
     }),
   );
 
+  // Save entries at every change
   context.subscriptions.push(
     // saveEntries is async: without catch an error would be lost silently
     onDidChangeEntries(() => {
@@ -126,6 +133,7 @@ export function activate(context: vscode.ExtensionContext) {
 
   const provider = new RunItWebview(context.extensionUri);
 
+  // Register the web view
   context.subscriptions.push(
     vscode.window.registerWebviewViewProvider(
       RunItWebview.viewType,
