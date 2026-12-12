@@ -1,4 +1,4 @@
-# RunIt
+# RunIt - Quick Commands
 
 **Save the commands you run every day and launch them with one click.**
 

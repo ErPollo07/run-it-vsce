@@ -1,6 +1,6 @@
 {
-  "name": "runit",
-  "displayName": "RunIt",
+  "name": "runit-quick-commands",
+  "displayName": "RunIt - Quick Commands",
   "publisher": "erpollo07",
   "description": "Save the commands you run every day and launch them with one click",
   "license": "AGPL-3.0-or-later",
