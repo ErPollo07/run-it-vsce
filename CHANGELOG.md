@@ -4,7 +4,7 @@ All notable changes to the RunIt extension are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
-## [1.0.0] - 2026-12-12 - Initial Release
+## [v1.0.0] - 2026-12-12 - Initial Release
 
 First public release.
 
@@ -19,4 +19,11 @@ First public release.
 - **Refresh** button to reload the commands after editing the settings by hand.
 - Panel styled with the colors of the current theme (light, dark and high contrast).
 
-[1.0.0]: https://github.com/ErPollo07/run-it-vsce/releases/tag/v1.0.0
+## [v1.0.1] - 2026-12-12
+
+### Added
+
+- **Buy me a coffee** button in the support section of the readme
+
+[v1.0.0]: https://github.com/ErPollo07/run-it-vsce/releases/tag/v1.0.0
+[v1.0.1]: https://github.com/ErPollo07/run-it-vsce/releases/tag/v1.0.1
