@@ -14,7 +14,20 @@ vsc-extension-quickstart.md
 # Development files, not needed in the published extension
 mock/**
 images/**
+!images/icons/icon-a.png
 ignore/**
 assets/**
 README-Exstension.md
 README-Technical.md
+
+# Tests and editor config
+out/test/**
+.markdownlint.json
+
+# Dependencies: keep only the files the webview loads, plus their licenses
+node_modules/**
+!node_modules/@vscode/codicons/dist/codicon.css
+!node_modules/@vscode/codicons/dist/codicon.ttf
+!node_modules/@vscode/codicons/LICENSE*
+!node_modules/sortablejs/modular/sortable.esm.js
+!node_modules/sortablejs/LICENSE

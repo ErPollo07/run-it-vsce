@@ -1,32 +1,22 @@
 # Change Log
 
-All notable changes to the "runit" extension will be documented in this file.
+All notable changes to the RunIt extension are documented in this file.
 
-Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
-## v0.0.1
+## [1.0.0] - 2026-12-12 - Initial Release
 
-To start the extension have to implement a simple panel in the `Activity bar`.
-The icon have to be a shell and in the body has to have a simple "Hello World!" messa`ge.
+First public release.
 
-## v0.0.2
+### Added
 
-Add a card with the elements. The elements are neither function nor styled.
-If possible put the html and js code in separate files (not it runit_view.ts file).
+- **RunIt panel** in the Activity Bar with the list of the commands of the workspace.
+- **Add** commands from the panel title bar with the **+** button.
+- **Run** a command with one click in a dedicated **RunIt** terminal, reused between runs and started in the workspace root.
+- **Edit** a command directly in its card, **rename** it and **delete** it.
+- **Reorder** the commands with drag and drop.
+- **Automatic saving** of the commands, per workspace, in `.vscode/settings.json` (`runit.commands`), with autocompletion when the list is edited by hand.
+- **Refresh** button to reload the commands after editing the settings by hand.
+- Panel styled with the colors of the current theme (light, dark and high contrast).
 
-## v0.0.3
-
-Create a prototype list save in the code. The code have to visualize that list. Make the three button - add, save, refresh - work.
-For now the commands cannot be run and the styling isn't done.
-
-## v0.0.4
-
-Save the path or commands in a file json in .vscode/ folder.
-
-## v0.0.5
-
-Make the commands runnable.
-
-## v0.0.6
-
-Create style for the elements
+[1.0.0]: https://github.com/ErPollo07/run-it-vsce/releases/tag/v1.0.0

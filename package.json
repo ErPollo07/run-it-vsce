@@ -4,6 +4,8 @@
   "publisher": "erpollo07",
   "description": "Save the commands you run every day and launch them with one click",
   "license": "AGPL-3.0-or-later",
+  "version": "1.0.0",
+  "icon": "images/icons/icon-a.png",
   "repository": {
     "type": "git",
     "url": "https://github.com/ErPollo07/run-it-vsce.git"
@@ -11,12 +13,25 @@
   "bugs": {
     "url": "https://github.com/ErPollo07/run-it-vsce/issues"
   },
-  "version": "0.0.1",
   "engines": {
     "vscode": "^1.146.0"
   },
   "categories": [
     "Other"
+  ],
+  "keywords": [
+    "commands",
+    "terminal",
+    "run",
+    "runner",
+    "scripts",
+    "shell",
+    "macro",
+    "tasks",
+    "shortcuts",
+    "productivity",
+    "workspace",
+    "launcher"
   ],
   "activationEvents": [],
   "main": "./out/extension.js",
