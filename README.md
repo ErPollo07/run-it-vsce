@@ -6,7 +6,6 @@ RunIt adds a panel to the Activity Bar where you keep a list of terminal command
 
 The commands are saved per workspace in `.vscode/settings.json`, so each project has its own list and you can commit it to share it with your team.
 
-<!-- IMAGE: screenshot of the whole RunIt panel with 3-4 commands, e.g. "Build", "Test", "Start server". -->
 ![RunIt panel](images/overview.png)
 
 ## Features
@@ -15,14 +14,12 @@ The commands are saved per workspace in `.vscode/settings.json`, so each project
 
 Click **+** in the panel title bar, type a name and the command to run. That's it.
 
-<!-- GIF: click on +, type the name, Enter, type the command, Enter, the new card appears. -->
 ![Add a command](images/add-command.gif)
 
 ### Run it with one click
 
 The ▷ button sends the command to a terminal called **RunIt**. The same terminal is reused for every run, and it starts in the root folder of your workspace.
 
-<!-- GIF: click ▷ on a card, the RunIt terminal opens and the command runs. -->
 ![Run a command](images/run-command.gif)
 
 ### Edit, rename and delete
@@ -31,21 +28,18 @@ The ▷ button sends the command to a terminal called **RunIt**. The same termin
 - Rename it with the ✎ button.
 - Remove it with the 🗑 button.
 
-<!-- GIF: edit the text of a command + Enter, then rename it with the pencil, then delete another one. -->
 ![Edit, rename and delete](images/edit-command.gif)
 
 ### Reorder with drag and drop
 
 Drag a card by its handle on the left to put your most used commands at the top. The order is saved too.
 
-<!-- GIF: drag a card from the bottom to the top of the list. -->
 ![Reorder the commands](images/reorder.gif)
 
 ### Fits your theme
 
 The panel uses the colors of your current theme, so it looks native with any light, dark or high contrast theme.
 
-<!-- IMAGE (optional): the same panel side by side with a dark and a light theme. -->
 ![Light and dark themes](images/themes.png)
 
 ## Where the commands are saved
