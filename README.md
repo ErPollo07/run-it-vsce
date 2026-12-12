@@ -78,6 +78,12 @@ You can also edit this list by hand: VS Code suggests the fields while you type.
 
 - In a multi-root workspace the commands are saved in the `.code-workspace` file, and the terminal starts in the first folder of the workspace.
 
+## Support
+
+If you like this extension, you can support me here:
+
+<a href="https://buymeacoffee.com/erpollo"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="50"></a>
+
 ## Release Notes
 
 See the [CHANGELOG](CHANGELOG.md).
