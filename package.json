@@ -4,7 +4,7 @@
   "publisher": "erpollo07",
   "description": "Save the commands you run every day and launch them with one click",
   "license": "AGPL-3.0-or-later",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "icon": "images/icons/icon-a.png",
   "repository": {
     "type": "git",

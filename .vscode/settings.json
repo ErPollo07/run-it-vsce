@@ -18,14 +18,5 @@
     "sussecfully",
     "vname"
   ],
-  "runit.commands": [
-    {
-      "name": "run2",
-      "content": "asdf"
-    },
-    {
-      "name": "run1",
-      "content": "echo run1"
-    }
-  ]
+  "runit.commands": []
 }
