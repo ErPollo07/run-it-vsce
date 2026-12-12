@@ -1,21 +1,31 @@
 // Place your settings in this file to overwrite default and user settings.
 {
-	"files.exclude": {
-		"out": false // set this to true to hide the "out" folder with the compiled JS files
-	},
-	"search.exclude": {
-		"out": true // set this to false to include "out" folder in search results
-	},
-	// Turn off tsc task auto detection since we have the necessary tasks as npm scripts
-	"js/ts.tsc.autoDetect": "off",
-	"cSpell.words": [
-		"erpollo",
-		"Namec",
-		"Namee",
-		"runit",
-		"runitcommands",
-		"subcard",
-		"sussecfully",
-		"vname"
-	]
+  "files.exclude": {
+    "out": false // set this to true to hide the "out" folder with the compiled JS files
+  },
+  "search.exclude": {
+    "out": true // set this to false to include "out" folder in search results
+  },
+  // Turn off tsc task auto detection since we have the necessary tasks as npm scripts
+  "js/ts.tsc.autoDetect": "off",
+  "cSpell.words": [
+    "erpollo",
+    "Namec",
+    "Namee",
+    "runit",
+    "runitcommands",
+    "subcard",
+    "sussecfully",
+    "vname"
+  ],
+  "runit.commands": [
+    {
+      "name": "run2",
+      "content": "asdf"
+    },
+    {
+      "name": "run1",
+      "content": "echo run1"
+    }
+  ]
 }
