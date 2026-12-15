@@ -73,7 +73,13 @@ window.addEventListener('message', (event) => {
   switch (message.type) {
     case 'entries': {
       const res: Entry[] = message.list;
+      lastEntries = res;
       generateList(res);
+      break;
+    }
+    case 'settings': {
+      showShortcuts = message.showShortcuts;
+      generateList(lastEntries);
       break;
     }
   }
@@ -86,16 +92,20 @@ window.addEventListener('message', (event) => {
  * @param entryList The list to display
  */
 function generateList(entryList: Entry[]) {
-  const html = entryList.map((entry) => {
+  const html = entryList.map((entry, i) => {
     const name = escapeHtml(entry._name);
     const content = escapeHtml(entry._content);
+    const shortcut = shortcutHtml(i);
 
     return `
       <div class="card" data-name="${name}">
         <button class="handle" title="Drag" aria-label="Drag"><span class="codicon codicon-gripper"></span></button>
         <div class="cardin">
           <div class="name-container">
-            <span class="name" title="${name}">${name}</span>
+            <div class="title">
+              <span class="name" title="${name}">${name}</span>
+              ${shortcut}
+            </div>
             <div class="actions">
             <button class="edit-btn" data-name="${name}" title="Rename" aria-label="Rename"><span class="codicon codicon-edit-compact"></span></button>
             <button class="run-btn" data-name="${name}" title="Run" aria-label="Run"><span class="codicon codicon-run-compact"></span></button>
@@ -109,6 +119,33 @@ function generateList(entryList: Entry[]) {
   });
 
   document.getElementById("entry-list")!.innerHTML = html.join("");
+}
+
+// The default shortcuts declared in package.json ("keybindings"): ctrl+k 1 ... ctrl+k 9, cmd+k on macOS.
+// The extension API can't read the shortcuts changed by the user, so the default one is always shown.
+const SLOT_COUNT = 9;
+const IS_MAC = navigator.userAgent.includes('Mac');
+
+// Setting runit.showShortcuts, sent by the extension with a 'settings' message
+let showShortcuts = true;
+// Last list received, to redraw it when the settings change
+let lastEntries: Entry[] = [];
+
+/**
+ * Return the HTML of the shortcut label of the command at position `index` (0-based),
+ * or an empty string if the command has no shortcut slot.
+ */
+function shortcutHtml(index: number): string {
+  if (!showShortcuts || index >= SLOT_COUNT) { return ''; }
+
+  const slot = index + 1;
+  const keys = IS_MAC
+    ? `<kbd>⌘</kbd><kbd>K</kbd>`
+    : `<kbd>Ctrl</kbd>+<kbd>K</kbd>`;
+  const label = IS_MAC ? `⌘K ${slot}` : `Ctrl+K ${slot}`;
+  const tooltip = `Default shortcut: ${label}. You can change it in Keyboard Shortcuts (search "RunIt: Run slot ${slot}").`;
+
+  return `<span class="shortcut" title="${escapeHtml(tooltip)}">${keys}<span class="chord-gap"></span><kbd>${slot}</kbd></span>`;
 }
 
 /** Escape the characters that have a meaning in HTML (e.g. a " in a name would close the value attribute) */

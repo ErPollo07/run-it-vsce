@@ -53,13 +53,28 @@ export class RunItWebview implements vscode.WebviewViewProvider {
     });
     webviewView.onDidDispose(() => reloadListener.dispose());
 
+    // When the user changes runit.showShortcuts, update the webview
+    const configListener = vscode.workspace.onDidChangeConfiguration((e) => {
+      if (e.affectsConfiguration("runit.showShortcuts")) {
+        webviewView.webview.postMessage({
+          type: "settings",
+          showShortcuts: getShowShortcuts(),
+        });
+      }
+    });
+    webviewView.onDidDispose(() => configListener.dispose());
+
     // Handle messages from the webview
     webviewView.webview.onDidReceiveMessage((message) => {
       var entryName = "";
 
       switch (message.type) {
         case "ready":
-          // The webview script is loaded and listening: now the first list can be sent
+          // The webview script is loaded and listening: now the settings and the first list can be sent
+          webviewView.webview.postMessage({
+            type: "settings",
+            showShortcuts: getShowShortcuts(),
+          });
           webviewView.webview.postMessage({
             type: "entries",
             list: getEntries(),
@@ -171,4 +186,11 @@ function getNonce(): string {
     nonce += chars.charAt(Math.floor(Math.random() * chars.length));
   }
   return nonce;
+}
+
+/** Value of the runit.showShortcuts setting (default: true). */
+function getShowShortcuts(): boolean {
+  return vscode.workspace
+    .getConfiguration("runit")
+    .get<boolean>("showShortcuts", true);
 }

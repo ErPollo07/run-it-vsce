@@ -25,5 +25,14 @@ First public release.
 
 - **Buy me a coffee** button in the support section of the readme
 
+## [v1.0.3] - 2026-12-16
+
+### Added
+
+- **Keyboard shortcut** for every command from the first position to the ninth position.
+- **Keyboard shortcut visualizer** next to the name of the command in the ui.
+- **ShowShortcuts settings** to show or hide the keyboard shortcut visualizer.
+
 [v1.0.0]: https://github.com/ErPollo07/run-it-vsce/releases/tag/v1.0.0
 [v1.0.2]: https://github.com/ErPollo07/run-it-vsce/releases/tag/v1.0.2
+[v1.0.3]: https://github.com/ErPollo07/run-it-vsce/releases/tag/v1.0.3

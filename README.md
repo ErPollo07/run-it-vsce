@@ -62,6 +62,7 @@ You can also edit this list by hand: VS Code suggests the fields while you type.
 | Setting          | Description                                                                                                          |
 | ---------------- | -------------------------------------------------------------------------------------------------------------------- |
 | `runit.commands` | The list of commands of the workspace. Each command has a `name` (unique) and a `content` (the command line to run). |
+| `runit.showShortcuts` | Show the default keyboard shortcut next to the first nine commands (default: `true`). Turn it off if you changed the shortcuts. |
 
 ## Tips
 

@@ -59,11 +59,48 @@ body {
   gap: 4px;
 }
 
+/* Name and shortcut side by side; the name is cut with "..." before the shortcut */
+.title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
 .name {
   font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* ---------- Shortcut label (same look as the keybinding labels of VS Code) ---------- */
+
+.shortcut {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 2px;
+  color: var(--vscode-keybindingLabel-foreground, var(--vscode-descriptionForeground));
+  font-size: 11px;
+  cursor: default;
+}
+
+.shortcut kbd {
+  padding: 1px 4px;
+  border: 1px solid var(--vscode-keybindingLabel-border, transparent);
+  border-bottom-color: var(--vscode-keybindingLabel-bottomBorder, transparent);
+  border-radius: 3px;
+  box-shadow: inset 0 -1px 0 var(--vscode-widget-shadow, transparent);
+  background: var(--vscode-keybindingLabel-background);
+  font-family: var(--vscode-font-family);
+  font-size: 11px;
+  line-height: 12px;
+}
+
+/* Space between the two parts of the chord (Ctrl+K   1) */
+.shortcut .chord-gap {
+  width: 3px;
 }
 
 .actions {
