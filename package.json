@@ -65,7 +65,27 @@
         "command": "runit.refresh",
         "title": "RunIt: Refresh",
         "icon": "$(refresh)"
-      }
+      },
+      { "command": "runit.runSlot1", "title": "RunIt: Run Slot 1" },
+      { "command": "runit.runSlot2", "title": "RunIt: Run Slot 2" },
+      { "command": "runit.runSlot3", "title": "RunIt: Run Slot 3" },
+      { "command": "runit.runSlot4", "title": "RunIt: Run Slot 4" },
+      { "command": "runit.runSlot5", "title": "RunIt: Run Slot 5" },
+      { "command": "runit.runSlot6", "title": "RunIt: Run Slot 6" },
+      { "command": "runit.runSlot7", "title": "RunIt: Run Slot 7" },
+      { "command": "runit.runSlot8", "title": "RunIt: Run Slot 8" },
+      { "command": "runit.runSlot9", "title": "RunIt: Run Slot 9" }
+    ],
+    "keybindings": [
+      { "command": "runit.runSlot1", "key": "ctrl+k 1", "mac": "cmd+k 1" },
+      { "command": "runit.runSlot2", "key": "ctrl+k 2", "mac": "cmd+k 2" },
+      { "command": "runit.runSlot3", "key": "ctrl+k 3", "mac": "cmd+k 3" },
+      { "command": "runit.runSlot4", "key": "ctrl+k 4", "mac": "cmd+k 4" },
+      { "command": "runit.runSlot5", "key": "ctrl+k 5", "mac": "cmd+k 5" },
+      { "command": "runit.runSlot6", "key": "ctrl+k 6", "mac": "cmd+k 6" },
+      { "command": "runit.runSlot7", "key": "ctrl+k 7", "mac": "cmd+k 7" },
+      { "command": "runit.runSlot8", "key": "ctrl+k 8", "mac": "cmd+k 8" },
+      { "command": "runit.runSlot9", "key": "ctrl+k 9", "mac": "cmd+k 9" }
     ],
     "menus": {
       "view/title": [
