@@ -7,12 +7,6 @@ const TERMINAL_NAME = "RunIt";
 let runTerminal: vscode.Terminal | undefined;
 
 export function activate(context: vscode.ExtensionContext) {
-  const disposable = vscode.commands.registerCommand('runit.ping', () => {
-    vscode.window.showInformationMessage('Pong');
-	});
-
-	context.subscriptions.push(disposable);
-
   context.subscriptions.push(
     vscode.commands.registerCommand('runit.refresh', () => {
       reloadEntries();

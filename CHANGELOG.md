@@ -4,6 +4,21 @@ All notable changes to the RunIt extension are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [v1.1.0] - 2026-12-19
+
+### Added
+
+- **Keyboard shortcut** for every command from the first position to the ninth position.
+- **Keyboard shortcut visualizer** next to the name of the command in the ui.
+- **ShowShortcuts settings** to show or hide the keyboard shortcut visualizer.
+- **Adaptive panel**: The panel adapts to the width of the activity bar
+
+## [v1.0.2] - 2026-12-12
+
+### Added
+
+- **Buy me a coffee** button in the support section of the readme
+
 ## [v1.0.0] - 2026-12-12 - Initial Release
 
 First public release.
@@ -19,20 +34,6 @@ First public release.
 - **Refresh** button to reload the commands after editing the settings by hand.
 - Panel styled with the colors of the current theme (light, dark and high contrast).
 
-## [v1.0.2] - 2026-12-12
-
-### Added
-
-- **Buy me a coffee** button in the support section of the readme
-
-## [v1.0.3] - 2026-12-16
-
-### Added
-
-- **Keyboard shortcut** for every command from the first position to the ninth position.
-- **Keyboard shortcut visualizer** next to the name of the command in the ui.
-- **ShowShortcuts settings** to show or hide the keyboard shortcut visualizer.
-
 [v1.0.0]: https://github.com/ErPollo07/run-it-vsce/releases/tag/v1.0.0
 [v1.0.2]: https://github.com/ErPollo07/run-it-vsce/releases/tag/v1.0.2
-[v1.0.3]: https://github.com/ErPollo07/run-it-vsce/releases/tag/v1.0.3
+[v1.1.0]: https://github.com/ErPollo07/run-it-vsce/releases/tag/v1.1.0
