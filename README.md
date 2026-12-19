@@ -34,6 +34,13 @@ The ▷ button sends the command to a terminal called **RunIt**. The same termin
 <!-- GIF: edit the text of a command + Enter, then rename it with the pencil, then delete another one. -->
 ![Edit, rename and delete](images/edit-command.gif)
 
+### Run the commands using the keyboard shortcuts
+
+The commands from 1 to 9 can be executed using `ctrl + k` and the number of the command
+
+<!-- GIF: run two commands using the shortcuts. -->
+![Running commands using keyboard shortcut](images/keyboard-shortcut.gif)
+
 ### Reorder with drag and drop
 
 Drag a card by its handle on the left to put your most used commands at the top. The order is saved too.
@@ -65,9 +72,9 @@ You can also edit this list by hand: VS Code suggests the fields while you type.
 
 ## Extension Settings
 
-| Setting          | Description                                                                                                          |
-| ---------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `runit.commands` | The list of commands of the workspace. Each command has a `name` (unique) and a `content` (the command line to run). |
+| Setting               | Description                                                                                                          |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `runit.commands`      | The list of commands of the workspace. Each command has a `name` (unique) and a `content` (the command line to run). |
 | `runit.showShortcuts` | Show the default keyboard shortcut next to the first nine commands (default: `true`). Turn it off if you changed the shortcuts. |
 
 ## Tips
