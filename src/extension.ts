@@ -100,7 +100,8 @@ export function activate(context: vscode.ExtensionContext) {
   );
 
   // Register keybindings
-  for (let i = 0; i < 9; i++) {
+  // Slots 1-9, the same numbers used in package.json (runit.runSlot1 ... runit.runSlot9)
+  for (let i = 1; i <= 9; i++) {
     context.subscriptions.push(
       vscode.commands.registerCommand(`runit.runSlot${i}`, () => {
         const entry = getIndexOf(i - 1);

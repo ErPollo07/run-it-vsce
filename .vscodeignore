@@ -19,6 +19,7 @@ ignore/**
 assets/**
 README-Exstension.md
 README-Technical.md
+features/**
 
 # Tests and editor config
 out/test/**

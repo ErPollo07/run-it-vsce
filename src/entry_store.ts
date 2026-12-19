@@ -25,7 +25,7 @@ export function getIndex(name: string): number {
   return entries.findIndex((e) => e.name === name);
 }
 
-export function getIndexOf(index: number): Entry {
+export function getIndexOf(index: number): Entry | undefined {
   return entries[index];
 }
 
