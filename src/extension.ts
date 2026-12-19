@@ -2,7 +2,6 @@ import * as vscode from 'vscode';
 import { RunItWebview } from './runit_view';
 import { getEntries, getIndex, getSingle, move, onDidChangeEntries, overwriteEntry, reloadEntries, removeEntry, saveEntries, setEntries, getIndexOf } from './entry_store';
 import Entry from './models/entry';
-import { version } from 'os';
 
 const TERMINAL_NAME = "RunIt";
 let runTerminal: vscode.Terminal | undefined;
@@ -115,7 +114,6 @@ export function activate(context: vscode.ExtensionContext) {
       })
     );
   }
-
 
   // Close terminal if the terminal is closed with the trash icon
   context.subscriptions.push(
