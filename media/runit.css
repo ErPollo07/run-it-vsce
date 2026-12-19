@@ -49,6 +49,7 @@ body {
   gap: 4px;
   flex: 1;
   min-width: 0; /* lets the name be cut with "..." instead of widening the card */
+  container-type: inline-size; /* the @container rules below use its width */
 }
 
 .name-container {
@@ -57,14 +58,6 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 4px;
-}
-
-/* Name and shortcut side by side; the name is cut with "..." before the shortcut */
-.title {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-width: 0;
 }
 
 .name {
@@ -84,6 +77,7 @@ body {
   color: var(--vscode-keybindingLabel-foreground, var(--vscode-descriptionForeground));
   font-size: 11px;
   cursor: default;
+  margin-right: 6px; /* separates the shortcut from the buttons */
 }
 
 .shortcut kbd {
@@ -103,9 +97,11 @@ body {
   width: 3px;
 }
 
+/* Shortcut label and action buttons, aligned on the right of the card */
 .actions {
   display: flex;
   flex-shrink: 0;
+  align-items: center;
   gap: 2px;
 }
 
@@ -188,4 +184,29 @@ body {
 
 .sortable-chosen .handle {
   cursor: grabbing;
+}
+
+/* ---------- Narrow panel: hide the less important parts, in order ---------- */
+/* The widths refer to .cardin (the card without the drag handle).          */
+/* Run, the name and the command field always stay visible.                 */
+
+/* 1. The shortcut label */
+@container (max-width: 230px) {
+  .shortcut {
+    display: none;
+  }
+}
+
+/* 2. The rename button */
+@container (max-width: 160px) {
+  .card .edit-btn { /* ".card" makes it stronger than ".card button" */
+    display: none;
+  }
+}
+
+/* 3. The delete button */
+@container (max-width: 130px) {
+  .card .delete-btn { /* ".card" makes it stronger than ".card button" */
+    display: none;
+  }
 }
